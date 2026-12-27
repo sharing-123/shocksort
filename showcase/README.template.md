@@ -5,6 +5,7 @@
   <a href="https://colab.research.google.com/github/sharing-123/shocksort/blob/main/shocksort.ipynb"><img src="https://img.shields.io/badge/Open_in-Colab-c391ff?style=for-the-badge&labelColor=0d0716&logo=googlecolab&logoColor=c391ff" alt="Open the notebook in Colab"></a>
   <a href="https://github.com/sharing-123/shocksort/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/sharing-123/shocksort/ci.yml?style=for-the-badge&label=Tests&labelColor=0d0716&color=0f6b9e" alt="Tests"></a>
   <a href="https://osf.io/ywhc2"><img src="https://img.shields.io/badge/OSF-registered-0f6b9e?style=for-the-badge&labelColor=0d0716" alt="Registered on OSF"></a>
+  <a href="https://doi.org/10.5281/zenodo.25680825"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25680825-0f6b9e?style=for-the-badge&labelColor=0d0716" alt="DOI 10.5281/zenodo.25680825"></a>
   <a href="https://github.com/sharing-123/shocksort/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-6a1bb8?style=for-the-badge&labelColor=0d0716" alt="MIT licence"></a>
 </p>
 
@@ -115,7 +116,7 @@ The script is a second implementation. It rebuilds twelve AUCs of three signatur
 <tr>
 <td width="66%">
 
-Please cite the [software](https://github.com/sharing-123/shocksort/blob/main/CITATION.cff) together with the article behind the signature you use. GitHub offers the entry under *Cite this repository*.
+Please cite the [software](https://github.com/sharing-123/shocksort/blob/main/CITATION.cff) together with the article behind the signature you use. Version 0.1.0 is archived at [10.5281/zenodo.25680825](https://doi.org/10.5281/zenodo.25680825). GitHub offers the entry under *Cite this repository*.
 
 Expression data come from the [Gene Expression Omnibus](https://www.ncbi.nlm.nih.gov/geo/) and belong to the authors of each study. The page uses [three.js](https://threejs.org/), Marcellus, Figtree and Gentilis, whose licences are in [docs/vendor](https://github.com/sharing-123/shocksort/tree/main/docs/vendor). The code is under the [MIT licence](https://github.com/sharing-123/shocksort/blob/main/LICENSE).
 
