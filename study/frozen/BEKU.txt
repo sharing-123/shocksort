@@ -1,0 +1,7 @@
+Frozen 2026-12-27T01:19:25Z before locked expression data were opened
+5dcf86180b1a373c72926e63c52bb046a237f2dfac4b15086c21c565473aad56  PROTOKOL.md
+fe34c5fc3fab04e9b18db741e24f3c1672af99e1700ace2039b0e7607c9202a2  skrip/umum.py
+e501fcdf9ac0e5c21ea6578c025b3f0dbc7ebdcce08846aadc57dda0a90a2c23  skrip/02_terbuka.py
+28b587e17b2d74c2c86ffe2f7f902b7c52d42929fd66a4c5a5fbfa917edcf480  skrip/03_unduh_terkunci.py
+2df3517c3c0976e89d8d79ba5d80c08114b4cdb1fe8d973ce0a840cd73be211f  skrip/04_eksternal.py
+822a5869ec2abf4415bd57ef0244675084deffa7da8417b7a3c60ae313496c71  data/arah.pkl

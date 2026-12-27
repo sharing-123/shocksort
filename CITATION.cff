@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use shocksort or its results, please cite this software together with the article behind each signature.
+title: shocksort, published blood sepsis signatures against other causes of shock
+type: software
+authors:
+  - family-names: Rafi
+    given-names: Muhammad Allam
+    orcid: https://orcid.org/0009-0000-3771-4486
+repository-code: https://github.com/sharing-123/shocksort
+url: https://sharing-123.github.io/shocksort/
+license: MIT
+version: 0.1.0
+date-released: 2026-12-27
+keywords: [sepsis, septic shock, cardiogenic shock, gene expression, external validation]

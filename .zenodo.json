@@ -1,0 +1,14 @@
+{
+  "title": "shocksort, published blood sepsis signatures against other causes of shock",
+  "upload_type": "software",
+  "description": "<p>Applies published blood sepsis signatures exactly as published, and refuses when too few genes are measured. Includes the results of a registered external test against non-infectious critical illness. For research, not diagnosis.</p>",
+  "creators": [{"name": "Rafi, Muhammad Allam", "orcid": "0009-0000-3771-4486"}],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["sepsis", "septic shock", "cardiogenic shock", "gene expression", "external validation"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/sharing-123/shocksort", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "https://osf.io/ywhc2", "relation": "isDocumentedBy", "scheme": "url"}
+  ]
+}
