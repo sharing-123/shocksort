@@ -1,0 +1,82 @@
+name: Release
+
+# Push a tag such as v0.1.0 to test and build that version, create its GitHub
+# release and, once the pypi environment is approved, publish it to PyPI. A
+# version that is already on PyPI is not uploaded again, and its GitHub release
+# carries the files PyPI has.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    outputs:
+      on-pypi: ${{ steps.pypi.outputs.found }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The tag must match the package version
+        run: |
+          python3 - <<'PY'
+          import os, re, tomllib
+          version = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
+          code = re.search(r'__version__ = "(.+)"', open("src/shocksort/__init__.py").read())[1]
+          tag = os.environ["GITHUB_REF_NAME"]
+          assert tag == f"v{version}" == f"v{code}", (tag, version, code)
+          PY
+      - name: Is this version on PyPI already
+        id: pypi
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "https://pypi.org/pypi/shocksort/${GITHUB_REF_NAME#v}/json")
+          case "$status" in
+            200) echo "found=true" >> "$GITHUB_OUTPUT" ;;
+            404) echo "found=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "PyPI answered $status"; exit 1 ;;
+          esac
+
+  ci:
+    needs: check-version
+    uses: ./.github/workflows/ci.yml
+
+  github-release:
+    needs: [check-version, ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to create the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - name: Take the files from PyPI if it has them
+        if: needs.check-version.outputs.on-pypi == 'true'
+        run: |
+          rm -r dist && mkdir dist && cd dist
+          curl -sSf --retry 3 "https://pypi.org/pypi/shocksort/${GITHUB_REF_NAME#v}/json" > ../pypi.json
+          jq -r '.urls[].url' ../pypi.json | xargs -n 1 curl -sSfO --retry 3
+          jq -r '.urls[] | "\(.digests.sha256)  \(.filename)"' ../pypi.json | sha256sum --check --strict
+      - name: Release with the notes of this version from the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="## ${GITHUB_REF_NAME#v}" '$0 == v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          test -s notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "shocksort ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+
+  publish:
+    needs: [check-version, ci]
+    if: needs.check-version.outputs.on-pypi == 'false'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # PyPI trusted publishing, so no token is stored
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
