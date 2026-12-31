@@ -32,7 +32,6 @@ class Signature:
         return self.up + self.down
 
 
-# Discovery datasets are listed because a test in them is not external validation.
 SIGNATURES = MappingProxyType(
     {
         "metascore": Signature(
@@ -49,7 +48,6 @@ SIGNATURES = MappingProxyType(
     }
 )
 
-# Former symbols that older arrays and annotation files still use.
 FORMER = MappingProxyType({"KIAA1370": "ATOSA", "FAM214A": "ATOSA", "C9ORF95": "NMRK1", "NRK1": "NMRK1"})
 
 
@@ -94,6 +92,7 @@ def score(expr: pd.DataFrame, signature: str | Signature = "metascore") -> pd.Se
     """Score each sample. Higher means more sepsis-like. Rows are genes, columns are samples, values are log2.
 
     Scores rank samples within one dataset. They have no cut-off and cannot be compared across datasets.
+    Pass the full matrix, because the shift for negative values uses all of it.
     """
     sig, tidy = _signature(signature), _tidy(expr)
     report = check(expr, sig)
@@ -107,7 +106,6 @@ def score(expr: pd.DataFrame, signature: str | Signature = "metascore") -> pd.Se
         raise ValueError("expr holds infinite values")
     if np.nanmax(values) > 50:
         raise NotLog2("values above 50 are not log2 expression; use np.log2(cpm + 1) or np.log2(intensity)")
-    # The shift uses the whole matrix, so score the full matrix, not a few genes cut out of it.
     low = np.nanmin(values)
     genes = tidy.loc[tidy.index.isin(report["found"])].groupby(level=0).mean()
     up, down = [g for g in sig.up if g in genes.index], [g for g in sig.down if g in genes.index]

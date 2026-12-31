@@ -91,7 +91,6 @@ def test_auc_known_values():
 
 
 def test_auc_interval_covers_the_truth():
-    # Two normals one SD apart have a true AUC of 0.7602.
     rng = np.random.default_rng(7)
     y = np.r_[np.ones(60), np.zeros(40)]
     hits = [r["low"] <= 0.7602 <= r["high"] for r in (ss.auc(rng.normal(size=100) + y, y) for _ in range(600))]

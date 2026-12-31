@@ -28,7 +28,7 @@ def collect(external):
     up, down = SIGNATURES["metascore"].up, SIGNATURES["metascore"].down
     bins = external["gabungan"]["acak_gabungan"]["hist"]
     first, last = next(i for i, v in enumerate(bins) if v), max(i for i, v in enumerate(bins) if v)
-    last = max(last, int(pooled["acak_gabungan"]["rerata_auc_meta"] * 40))  # room for the published score
+    last = max(last, int(pooled["acak_gabungan"]["rerata_auc_meta"] * 40))
     adjusted = [(label, sets[k]) for k, label in MAIN] + [("septic vs cardiogenic", opened["GSE131411_T1"])]
     return {
         "genes": [{"name": g, "up": g in up} for g in (*up, *down)],
